@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Tarjeta de Valentín</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <!-- Fuentes de Google -->
+<link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+
+<!-- TARJETA PRINCIPAL -->
+<div class="card">
+  <div class="math-signs">
+    <span>+</span>
+    <span>−</span>
+    <span>×</span>
+    <span>÷</span>
+    <span>=</span>
+  </div>
+
+<h1>
+  <span class="v">V</span><span class="a">a</span><span class="l">l</span><span class="e">e</span><span class="n">n</span><span class="t">t</span><span class="i">í</span><span class="n2">n</span> 
+  <br> <!-- Salto de línea para que el nombre luzca más -->
+  <span class="subtexto">cumple <span class="nro6">6</span> añitos</span>
+</h1>
+
+  <!-- Bloques 1 al 6 -->
+  <div class="blocks">
+    <div class="block red">1</div>
+    <div class="block orange">2</div>
+    <div class="block yellow">3</div>
+    <div class="block green">4</div>
+    <div class="block blue">5</div>
+    <div class="block purple">6</div>
+  </div>
+
+ <p class="frase">
+  <span style="color: #666; font-size: 0.9rem;">La vida como en las matemáticas:</span><br>
+  <span class="suma">+</span> SUMA alegría <br>
+  <span class="resta">−</span> RESTA tristezas <br>
+  <span class="multiplica">×</span> MULTIPLICA amor <br>
+  <span class="total">= ¡Fiesta garantizada!</span>
+</p>
+
+  <!-- Contador -->
+  <div class="countdown">
+    <div><span id="dias">0</span><small>Dias</small></div>
+    <div><span id="horas">0</span><small>Hs</small></div>
+    <div><span id="minutos">0</span><small>Min</small></div>
+    <div><span id="segundos">0</span><small>Seg</small></div>
+  </div>
+
+  <!-- Checkbox música -->
+  <label class="music-check">
+    <input type="checkbox" id="musicToggle">
+    Escuchar con música 🎵
+  </label>
+
+  <!-- Botón abrir -->
+  <button id="openInvite">¡Invitación!</button>
+</div>
+
+<!-- SEGUNDA TARJETA (MODAL) -->
+<div id="modal" class="modal hidden">
+  <div class="modal-content">
+    <h2>Eres importante, por eso: <br>
+      ¡Estas invitado/a!</h2>
+
+              <div class="info-box violet"> Si bien mi cumpleaños es el 25 de febrero, lo festejo el día: 
+              </div>
+    <div class="info-box blue">
+      ¿Cuándo?: <br>
+      📅 28 de Febrero 2026 <br>
+      🕕 18:00hs a 20:00hs
+    </div>
+
+    <div class="info-box green">
+      ¿Dónde?: <br><a href="https://maps.app.goo.gl/tzKEP1xVBu2jwUxb7" target="_blank" style="color:white; text-decoration:underline;">
+        Perito Moreno 425 (Click)
+      </a>
+    </div>
+
+    <div class="info-box yellow">
+      ¡Traé tu traje de baño y toallon! <br>
+      💦 Habrá pileta 💦
+    </div>
+      
+ <a href="https://wa.me/5492984873563?text= Hola! Confirmo asistencia al cumple de ⭐Valentin⭐.¡La vamos a pasar genial!🥳🥳" target="_blank" style="text-decoration: none;">
+
+  <div style="background: #07a240; color: white; padding: 15px; border-radius: 10px; margin-bottom: 10px; font-weight: bold; text-align: center; box-shadow: 4px 4px 0 #128C7E; cursor: pointer;">
+    Click para confirmar
+  </div>
+</a>
+
+          <button id="closeModal" style="background:#888; box-shadow: 4px 4px 0 #444;">Volver</button> 
+  </div>
+</div>
+
+<!-- Audio -->
+<audio id="bgMusic" loop>
+  <source src="numberblocks.mp3" type="audio/mpeg">
+</audio>
+
+
+<!-- Librería de Confeti -->
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>

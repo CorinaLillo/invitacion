@@ -1,0 +1,406 @@
+
+
+/* ========================================= 1. BASE Y FONDO ANIMADO ========================================= */
+body {
+  margin: 0;
+  font-family: 'Luckiest Guy', cursive;
+  background: #4facfe;
+  background-image: linear-gradient(180deg, #4facfe 0%, #00f2fe 100%);
+  overflow-x: hidden;
+  color: #333;
+  padding-bottom: env(safe-area-inset-bottom); /* Espacio de seguridad para iPhone */
+}
+
+/* El resto de la frase más chico */
+.subtexto {
+  font-size: 0.6em; /* 60% del tamaño original */
+  color: #555;
+  display: block;
+  margin-top: 10px;
+}
+
+/* Resaltamos el número 6 */
+.nro6 {
+  font-size: 1.4em; /* Más grande que el texto que lo rodea */
+  color: #1035c8; /* Color púrpura como tu bloque 6 */
+  display: inline-block;
+  background: #fff;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 2px solid #4588ed;
+  box-shadow: 3px 3px 0px rgba(0,0,0,0.1);
+  transform: rotate(5deg); /* Un poco inclinado para que sea divertido */
+}
+
+/* ... (vienen los colores del nro6) ... */
+h1 {
+  font-size: clamp(1.8rem, 10vw, 3rem); /* El nombre se ajusta al tamaño de la pantalla */
+  line-height: 1.2;
+}
+
+h1 span {
+  display: inline-block;
+  animation: saltito 3s ease-in-out infinite;
+  /* Borde blanco grueso tipo sticker */
+  text-shadow: 3px 3px 0px #fff, -3px -3px 0px #fff, 3px -3px 0px #fff, -3px 3px 0px #fff, 5px 5px 10px rgba(0,0,0,0.2);
+}
+
+/* Animación para que las letras "floten" individualmente */
+@keyframes saltito {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-10px) rotate(2deg); }
+}
+
+/* Retraso para que no salten todas juntas (efecto ola) */
+h1 span:nth-child(even) { animation-delay: 0.2s; }
+h1 span:nth-child(odd) { animation-delay: 0.5s; }
+
+/* Tus colores se mantienen igual */
+h1 .v { color: #ff4d4d; }
+h1 .a { color: #ff944d; }
+h1 .l { color: #ffd633; }
+h1 .e { color: #4ade80; }
+h1 .n { color: #3b82f6; }
+h1 .t { color: #a855f7; }
+h1 .i { color: #ff4d4d; }
+h1 .n2 { color: #ff944d; }
+
+/* Contenedor de fondo */
+#background-numbers {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+}
+
+#background-numbers span {
+  position: absolute;
+  color: rgba(255, 255, 255, 0.3);
+  font-size: 40px;
+  font-family: 'Luckiest Guy', cursive;
+  animation: floatBackground 12s linear infinite;
+  bottom: -50px;
+}
+
+@keyframes floatBackground {
+  0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+}
+
+/* ========================================= 2. TARJETA PRINCIPAL ========================================= */
+.card {
+  background: rgb(250, 246, 246);
+  width: 90%;
+  max-width: 450px;
+  margin: 80px auto;
+  padding: 15px;
+  border-radius: 25px;
+  text-align: center;
+  box-shadow: 0 15px 0px rgba(0,0,0,0.3);
+  border: 4px solid #ffde59;
+  position: relative;
+}
+
+/* Signos Matemáticos con Onda */
+.math-signs {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  font-size: 45px;
+  margin-bottom: 10px;
+}
+
+.math-signs span {
+  display: inline-block;
+  animation: wave 3s infinite ease-in-out;
+  font-family: 'Luckiest Guy', cursive;
+  color: #ff4d4d;
+}
+
+/* Colores individuales para los signos */
+.math-signs span:nth-child(1) { color: #FF5733; animation-delay: 0.1s; }
+.math-signs span:nth-child(2) { color: #33FF57; animation-delay: 0.3s; }
+.math-signs span:nth-child(3) { color: #3357FF; animation-delay: 0.5s; }
+.math-signs span:nth-child(4) { color: #F333FF; animation-delay: 0.7s; }
+.math-signs span:nth-child(5) { color: #FFBD33; animation-delay: 0.9s; }
+
+@keyframes wave {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-20px) rotate(5deg); /* Sube y gira un poquito */ }
+}
+
+/* Bloques Numberblocks */
+.blocks {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 5px 5px 55px 5px;
+  align-items: flex-end;
+  height: 45px;
+  position: relative;
+}
+
+.block {
+  width: 45px;
+  height: 45px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  font-weight: bold;
+  border-radius: 10px;
+  font-family: 'Luckiest Guy', cursive;
+  border: 2px solid #333;
+  font-size: 1.5rem;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Efecto elástico */
+  cursor: pointer;
+  position: relative;
+}
+
+/* Efecto de salto al pasar el mouse */
+.block:hover {
+  transform: translateY(-20px) scale(1.1);
+  box-shadow: 0 10px 0 rgba(0,0,0,0.2);
+}
+
+/* Colores */
+.red { background: #ff4d4d; }
+.orange { background: #ff944d; }
+.yellow { background: #ffd633; }
+.green { background: #66cc66; }
+.blue { background: #b021dc; }
+
+/* ESTILO ESPECIAL PARA EL NÚMERO 6 */
+.purple {
+  background: #265ee0;
+  color: #fff;
+  border-color: #54b9cf;
+  transform: scale(1.25); /* Un poquito más grande por defecto */
+  position: relative;
+  z-index: 2;
+  animation: granSalto 4s ease-in-out infinite;
+}
+
+/* el bloque 6 suba suavemente */
+@keyframes granSalto {
+  0%, 10%, 90%, 100% { transform: scale(1.2) translateY(0); }
+  30%, 70% { transform: scale(1.3) translateY(-20px); } /* Sube y se queda arriba */
+}
+
+/* El texto "años" que aparece al subir */
+.purple::after {
+  content: "Añitos";
+  position: absolute;
+  bottom: -30px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 15px;
+  color: #e0770d;
+  opacity: 0;
+  font-family: 'Delicious Handrawn', cursive;
+  transition: opacity 0.3s;
+  pointer-events: none;
+  white-space: nowrap;
+  overflow: hidden; /* Escondemos las letras que todavía no se "escribieron" */
+  width: 0; /* Empieza con ancho cero */
+  border-right: 3px solid #49be3a; /* Cursor de escritura */
+  /* Animación de aparición suave */
+  animation: escribirDelicious 4s steps(4) infinite; /* steps(4) porque son 4 letras */
+}
+
+/* la palabra AÑOS aparezca justo cuando el bloque sube */
+@keyframes escribirDelicious {
+  0%, 30% { width: 0; opacity: 0; }
+  35%, 65% { width: 90px; opacity: 1; } /* Se "escribe" y se queda visible */
+  70%, 100% { width: 0; opacity: 0; }
+}
+
+/* Colores más vivos y bordes suaves */
+.block { box-shadow: inset -4px -4px 0px rgba(0,0,0,0.1); }
+
+.frase {
+  font-family: 'Luckiest Guy', cursive;
+  background: #f9f9f9;
+  border: 3px dashed #ff944d; /* Borde de rayitas divertido */
+  padding: 15px;
+  border-radius: 20px;
+  line-height: 1.3;
+  margin: 15px auto;
+  max-width: 90%;
+  color: #444;
+  font-size: 1rem;
+  box-shadow: 8px 8px 0px #efefef;
+  transform: rotate(-1deg); /* Un toque inclinado para que se vea más informal */
+}
+
+/* Estilo para los símbolos dentro de la frase */
+.frase span {
+  font-size: 1.2rem;
+  display: inline-block;
+  margin-right: 3px;
+  filter: drop-shadow(2px 2px 0px white);
+  vertical-align: middle;
+}
+
+/* Colores para cada línea */
+.suma { color: #ff595e; }
+.resta { color: #1982c4; }
+.multiplica { color: #8ac926; }
+
+.total {
+  color: #1f54af;
+  font-size: 1.3rem;
+  display: block;
+  margin-top: 10px;
+  animation: latido 2s infinite alternate;
+}
+
+/* Animación de latido para el final */
+@keyframes latido {
+  from { transform: scale(1); }
+  to { transform: scale(1.05); }
+}
+
+/* ======== 3. CONTADOR (EFECTO VAIVÉN Y CLICK) ========== */
+.countdown {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap; /* ¡Clave! Permite que los cuadros bajen si no hay espacio */
+  gap: 10px; /* Espacio entre cuadros */
+  margin: 25px auto;
+  width: 100%; /* Ocupa el ancho disponible */
+  max-width: 450px;
+}
+
+.countdown div {
+  background: #ffffff;
+  border: 3px solid #333;
+  border-radius: 10px;
+}
+
+
+/* EFECTO AL TOCAR O PASAR EL MOUSE */
+.countdown div:hover, .countdown div:active {
+  transform: translateY(-5px);
+  box-shadow: 2px 2px 0px #333;
+  animation: vaiven 0.6s ease-in-out infinite alternate;
+}
+
+@keyframes vaiven {
+  from { transform: translateY(-5px) rotate(-3deg); }
+  to { transform: translateY(-12px) rotate(3deg); }
+}
+
+/* NÚMEROS (TAMAÑO FLUIDO) */
+.countdown span {
+  display: block;
+  font-family: 'Luckiest Guy', cursive;
+  /* El tamaño se ajusta según el ancho de la pantalla (vw) */
+  font-size: clamp(1.5rem, 8vw, 2.2rem);
+  line-height: 1;
+  margin-bottom: 5px;
+  padding: 10px 15px;
+}
+
+/* COLORES */
+.countdown div:nth-child(1) span { color: #ff595e; } /* Rojo suave */
+.countdown div:nth-child(2) span { color: #ffca3a; } /* Amarillo-Naranja */
+.countdown div:nth-child(3) span { color: #8ac926; } /* Verde Numberblock */
+.countdown div:nth-child(4) span { color: #1982c4; } /* Azul brillante */
+
+/* ANIMACIÓN SOLO PARA EL CUADRITO DE SEGUNDOS (EL DIV) */
+/* Solo definimos el movimiento, no se lo aplicamos a nadie todavía */
+@keyframes saltoEfecto {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+/* Creamos una clase especial que hace el salto una sola vez */
+.animar-salto {
+  animation: saltoEfecto 0.2s ease-out;
+}
+
+.countdown small {
+  font-family: 'Luckiest Guy', cursive; /* Cambié a Luckiest Guy para que sea más infantil */
+  text-transform: uppercase;
+  font-size: clamp(0.6rem, 2vw, 0.75rem);
+  color: #555;
+  display: block;
+}
+
+/* AJUSTE EXTRA PARA CELULARES MUY PEQUEÑOS (PANTALLA < 360px) */
+@media (max-width: 360px) {
+  .countdown { gap: 6px; }
+  .countdown div {
+    min-width: 60px; /* Se encogen un poquito más */
+    padding: 8px 2px;
+  }
+}
+
+/* =========== 4. BOTONES Y MODAL ================= */
+button {
+  padding: 12px 25px;
+  border: 3px solid #000;
+  border-radius: 50px;
+  cursor: pointer;
+  margin: 10px;
+  background: #d9cb6c;
+  color: #000;
+  font-family: 'Luckiest Guy', cursive;
+  font-size: 1.1rem;
+  box-shadow: 4px 4px 0px #000;
+  transition: 0.2s;
+}
+
+button:active {
+  transform: translate(2px, 2px);
+  box-shadow: 0px 0px 0px #000;
+}
+
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(32, 33, 36, 0.766);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 100;
+}
+
+.hidden {
+  display: none;
+}
+
+.modal-content {
+  background-image: linear-gradient(180deg, #4facfe 0%, #00f2fe 100%);
+  width: 85%;
+  max-width: 400px;
+  padding: 25px;
+  border-radius: 20px;
+  border: 5px solid #f3f2ec;
+  text-align: center;
+}
+
+.info-box {
+  font-family: 'Luckiest Guy', cursive; /* Agrega esto para que los datos del cumple se vean divertidos */
+  padding: 15px;
+  border-radius: 12px;
+  margin: 15px 0;
+  color: rgba(21, 20, 20, 0.812);
+  font-weight: bold;
+  border: 2px solid rgba(0,0,0,0.1);
+}
+
+.info-box.blue { background: #d46a0d; }
+.info-box.green { background: #d1b91b; }
+.info-box.yellow { background: #80ef2b; }
+.info-box.violet { background: #d3461f; }
